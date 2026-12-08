@@ -7,16 +7,34 @@ import com.takuyafukumura.calculator.calculator.CalculatorViewModel
 import com.takuyafukumura.calculator.calculator.Operator
 import com.takuyafukumura.calculator.data.entity.CalculationHistoryEntity
 import com.takuyafukumura.calculator.data.repository.CalculationHistoryRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class CalculatorViewModelTest {
+    private val dispatcher = StandardTestDispatcher()
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(dispatcher)
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+
     @Test
     fun calculatesExpressionAndStartsNewInputAfterResult() {
         val viewModel = CalculatorViewModel(CalculatorEngine())
