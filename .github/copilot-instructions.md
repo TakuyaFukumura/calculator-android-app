@@ -53,9 +53,10 @@ adb uninstall com.takuyafukumura.calculator
 
 ### 既知の問題と制限事項
 **重要：ネットワークアクセスが必要**
-- `gradle/libs.versions.toml` 内のAndroid Gradle Plugin バージョン (8.12.2) は、ネットワークアクセスが制限された環境では利用できない場合があります
+- `gradle/libs.versions.toml` 内のAndroid Gradle Plugin バージョン (9.0.1) とGradle 9.1.0は、ネットワークアクセスが制限された環境では利用できない場合があります
 - ビルドが「Plugin was not found」エラーで失敗する場合、これはGoogleのMavenリポジトリとのネットワーク接続問題を示しています
-- そのような場合は、`gradle/libs.versions.toml` でより安定したAGPバージョン（例：8.1.0 または 7.4.2）への更新を検討してください
+- Hilt 2.61はAGP 9.0.0以上を必要とするため、AGP 8.xへ戻すとHilt Gradleプラグインが適用できません
+- `gradle.properties` ではKotlin 2.5.0の外部Kotlinプラグインを維持するためAGP 9のbuilt-in Kotlinと新DSLを一時的に無効化しています。AGP 10ではこれらの設定が削除されるため、その前にbuilt-in Kotlinと新DSLへ移行してください
 
 **一般的なビルド問題:**
 - 初回ビルドはSDKコンポーネントの不足により失敗することがあります - ビルドコマンドを再実行してください
@@ -153,10 +154,10 @@ calculator-android-app/
 3. デバイス/エミュレーターで即座にテスト
 
 ## 技術スタックと現在の設定
-- **言語:** Kotlin 2.2.20
+- **言語:** Kotlin 2.5.0
 - **UIフレームワーク:** Jetpack Compose with BOM 2025.08.01
-- **ビルドシステム:** Gradle 8.14.3 with Kotlin DSL
-- **Android Gradle Plugin:** 8.12.2 (ネットワーク制限環境では調整が必要な場合があります)
+- **ビルドシステム:** Gradle 9.1.0 with Kotlin DSL
+- **Android Gradle Plugin:** 9.0.1 (Hilt 2.61 requires AGP 9.0.0 or newer)
 - **Target SDK:** 36 (Android API level 36)
 - **Min SDK:** 24 (Android 7.0)
 - **Java互換性:** Java 17 (環境で利用可能)
