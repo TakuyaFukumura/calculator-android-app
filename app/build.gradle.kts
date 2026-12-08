@@ -22,7 +22,7 @@ detekt {
 
 android {
     namespace = "com.takuyafukumura.calculator"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.takuyafukumura.calculator"
